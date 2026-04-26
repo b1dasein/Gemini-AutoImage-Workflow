@@ -1,0 +1,382 @@
+/* ==============================
+   Gemini 图生图助手 - 浮动面板样式
+   ============================== */
+
+#gai-panel {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 380px;
+  max-height: 85vh;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  border: 1px solid #45475a;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  z-index: 999999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+#gai-panel.minimized {
+  width: 48px;
+  height: 48px;
+  max-height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+#gai-panel.minimized #gai-body,
+#gai-panel.minimized #gai-header-actions {
+  display: none;
+}
+
+#gai-panel.minimized #gai-header {
+  justify-content: center;
+  padding: 0;
+  height: 48px;
+  border: none;
+}
+
+/* 头部 */
+#gai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #313244;
+  border-bottom: 1px solid #45475a;
+  cursor: move;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+#gai-header-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #cba6f7;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#gai-header-actions {
+  display: flex;
+  gap: 6px;
+}
+
+#gai-header-actions button {
+  background: none;
+  border: none;
+  color: #a6adc8;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  font-size: 16px;
+  line-height: 1;
+  transition: all 0.2s;
+}
+
+#gai-header-actions button:hover {
+  background: #45475a;
+  color: #cdd6f4;
+}
+
+/* 主体 */
+#gai-body {
+  padding: 14px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 分组 */
+.gai-section {
+  background: #313244;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.gai-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #a6adc8;
+  margin-bottom: 8px;
+}
+
+/* 输入区域 */
+.gai-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gai-input-group label {
+  font-size: 12px;
+  color: #bac2de;
+}
+
+.gai-input-group textarea,
+.gai-input-group input[type="text"],
+.gai-input-group input[type="number"] {
+  background: #1e1e2e;
+  border: 1px solid #45475a;
+  border-radius: 6px;
+  color: #cdd6f4;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.gai-input-group textarea:focus,
+.gai-input-group input:focus {
+  border-color: #cba6f7;
+}
+
+.gai-input-group textarea {
+  min-height: 60px;
+}
+
+/* 文件上传区 */
+#gai-dropzone {
+  border: 2px dashed #45475a;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #a6adc8;
+}
+
+#gai-dropzone:hover,
+#gai-dropzone.drag-over {
+  border-color: #cba6f7;
+  background: rgba(203, 166, 247, 0.05);
+  color: #cba6f7;
+}
+
+#gai-dropzone .icon {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+#gai-dropzone .hint {
+  font-size: 11px;
+  color: #6c7086;
+  margin-top: 4px;
+}
+
+/* 图片列表 */
+#gai-file-list {
+  max-height: 150px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.gai-file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  background: #1e1e2e;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.gai-file-item .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  margin-right: 8px;
+}
+
+.gai-file-item .status {
+  font-size: 10px;
+  color: #a6adc8;
+  flex-shrink: 0;
+}
+
+.gai-file-item .status.done {
+  color: #a6e3a1;
+}
+
+.gai-file-item .status.error {
+  color: #f38ba8;
+}
+
+.gai-file-item .status.processing {
+  color: #f9e2af;
+}
+
+.gai-file-item .remove-btn {
+  background: none;
+  border: none;
+  color: #f38ba8;
+  cursor: pointer;
+  padding: 0 4px;
+  font-size: 14px;
+}
+
+/* 按钮 */
+.gai-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.gai-btn-primary {
+  background: #cba6f7;
+  color: #1e1e2e;
+}
+
+.gai-btn-primary:hover {
+  background: #b4befe;
+}
+
+.gai-btn-primary:disabled {
+  background: #45475a;
+  color: #6c7086;
+  cursor: not-allowed;
+}
+
+.gai-btn-danger {
+  background: #f38ba8;
+  color: #1e1e2e;
+}
+
+.gai-btn-danger:hover {
+  background: #eba0ac;
+}
+
+.gai-btn-secondary {
+  background: #45475a;
+  color: #cdd6f4;
+}
+
+.gai-btn-secondary:hover {
+  background: #585b70;
+}
+
+/* 进度条 */
+#gai-progress-section {
+  display: none;
+}
+
+#gai-progress-section.active {
+  display: block;
+}
+
+#gai-progress-bar-container {
+  background: #1e1e2e;
+  border-radius: 4px;
+  height: 6px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+#gai-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #cba6f7, #89b4fa);
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+#gai-progress-text {
+  font-size: 11px;
+  color: #a6adc8;
+  margin-top: 4px;
+  text-align: center;
+}
+
+/* 日志区 */
+#gai-log {
+  max-height: 120px;
+  overflow-y: auto;
+  font-family: 'SF Mono', Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  padding: 8px;
+  background: #11111b;
+  border-radius: 6px;
+}
+
+#gai-log .log-entry {
+  padding: 1px 0;
+}
+
+#gai-log .log-entry.info { color: #89b4fa; }
+#gai-log .log-entry.success { color: #a6e3a1; }
+#gai-log .log-entry.error { color: #f38ba8; }
+#gai-log .log-entry.warn { color: #f9e2af; }
+
+/* 设置行 */
+.gai-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gai-setting-row label {
+  font-size: 12px;
+  color: #bac2de;
+  flex-shrink: 0;
+}
+
+.gai-setting-row input[type="number"] {
+  width: 60px;
+  text-align: center;
+}
+
+/* 底部操作栏 */
+#gai-footer {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid #45475a;
+  background: #313244;
+  flex-shrink: 0;
+}
+
+#gai-footer .gai-btn {
+  flex: 1;
+}
+
+/* 滚动条 */
+#gai-panel ::-webkit-scrollbar {
+  width: 4px;
+}
+
+#gai-panel ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#gai-panel ::-webkit-scrollbar-thumb {
+  background: #45475a;
+  border-radius: 2px;
+}
